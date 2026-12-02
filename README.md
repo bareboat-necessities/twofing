@@ -20,7 +20,8 @@ sudo apt install ./twofing_*.deb
 
 Start `twofing` from your X11 session after connecting the touchscreen. For
 optional display manager integration, see the configuration and session hook
-examples under `/usr/share/doc/twofing/examples/`.
+examples under `/usr/share/doc/twofing/examples/`. Install
+`xserver-xorg-input-evdev` before enabling the `70-twofing.conf` example.
 
 The optional `twofing-src` package installs the Debian source description and
 archive under `/usr/src/twofing/`. Extract the `.dsc` from a writable directory
