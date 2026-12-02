@@ -7,7 +7,7 @@ export SOURCE_DATE_EPOCH=${3:?source commit timestamp required}
 archive=${4:?source archive required}
 output=${5:?artifact directory required}
 export DEBIAN_FRONTEND=noninteractive
-export DEB_BUILD_OPTIONS="${DEB_BUILD_OPTIONS:-} noautodbgsym"
+export DEB_BUILD_OPTIONS="${DEB_BUILD_OPTIONS:+$DEB_BUILD_OPTIONS }noautodbgsym"
 
 case "$suite" in
     bookworm) revision=deb12u1 ;;
@@ -19,7 +19,8 @@ case "$arch" in
     *) echo "Unsupported Debian architecture: $arch" >&2; exit 1 ;;
 esac
 . /etc/os-release
-test "$ID" = debian && test "$VERSION_CODENAME" = "$suite"
+test "$ID" = debian
+test "$VERSION_CODENAME" = "$suite"
 test "$(dpkg --print-architecture)" = "$arch"
 [[ "$SOURCE_DATE_EPOCH" =~ ^[0-9]+$ ]]
 
@@ -45,7 +46,7 @@ dpkg --compare-versions "$version" gt 0.7.3-1.trixie1
 
 {
     printf 'twofing (%s) %s; urgency=medium\n\n' "$version" "$suite"
-    printf '  * Build from the tagged twofing source.\n\n'
+    printf '  * Build Debian packages from this source commit.\n\n'
     printf ' -- %s  %s\n\n' "$maintainer" "$build_date"
     cat debian/changelog
 } > debian/changelog.release

@@ -1,5 +1,9 @@
 #!/bin/sh
 
-if TWOFING_PIDS=$(pidof twofing); then
-    kill $TWOFING_PIDS 2>/dev/null || true
+if [ -n "${DISPLAY:-}" ]; then
+    for TWOFING_PID in $(pidof twofing); do
+        if tr '\000' '\n' 2>/dev/null < "/proc/$TWOFING_PID/environ" | grep -Fxq -- "DISPLAY=$DISPLAY"; then
+            kill "$TWOFING_PID" 2>/dev/null || true
+        fi
+    done
 fi

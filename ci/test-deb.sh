@@ -6,7 +6,8 @@ suite=${1:?Debian suite required}
 arch=${2:?Debian architecture required}
 directory=$(realpath "${3:?artifact directory required}")
 . /etc/os-release
-test "$ID" = debian && test "$VERSION_CODENAME" = "$suite"
+test "$ID" = debian
+test "$VERSION_CODENAME" = "$suite"
 test "$(dpkg --print-architecture)" = "$arch"
 
 shopt -s nullglob
