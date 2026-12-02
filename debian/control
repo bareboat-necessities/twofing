@@ -10,7 +10,8 @@ Homepage: https://github.com/bareboat-necessities/twofing
 
 Package: twofing
 Architecture: any
-Depends: ${shlibs:Depends}, ${misc:Depends}, xserver-xorg-input-evdev
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Suggests: xserver-xorg-input-evdev
 Description: Recognize two-finger touchscreen gestures on X11
  twofing is a daemon that translates two-finger touchscreen gestures
  into mouse and keyboard events understood by X11 applications.

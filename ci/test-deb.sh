@@ -23,9 +23,12 @@ apt-get install -y --no-install-recommends "$runtime"
 test "$(dpkg-query -W -f='${Version}' twofing)" = "$version"
 twofing --version | grep -Fx 'twofing, the two-fingered daemon'
 test -s /etc/udev/rules.d/70-touchscreen-raspberrypi.rules
-test -s /usr/share/X11/xorg.conf.d/70-twofing.conf
-test -s /etc/X11/Xsession.d/90twofing
-test -s /etc/X11/Xreset.d/90twofing
+test -s /usr/share/doc/twofing/examples/70-twofing.conf
+test -s /usr/share/doc/twofing/examples/twofing.xsession
+test -s /usr/share/doc/twofing/examples/twofing.xreset
+test ! -e /usr/share/X11/xorg.conf.d/70-twofing.conf
+test ! -e /etc/X11/Xsession.d/90twofing
+test ! -e /etc/X11/Xreset.d/90twofing
 
 if [[ "$arch" = amd64 ]]; then
     source_package="$directory/twofing-src_${version}_all.deb"

@@ -18,6 +18,10 @@ with the official Debian sources enabled for dependencies.
 sudo apt install ./twofing_*.deb
 ```
 
+Start `twofing` from your X11 session after connecting the touchscreen. For
+optional display manager integration, see the configuration and session hook
+examples under `/usr/share/doc/twofing/examples/`.
+
 The optional `twofing-src` package installs the Debian source description and
 archive under `/usr/src/twofing/`. Extract the `.dsc` from a writable directory
 with `dpkg-source -x`, available in Debian's `dpkg-dev` package. The same source
@@ -42,7 +46,8 @@ make
 sudo make install
 ```
 
-Create an X11 configuration file and add the following section to it.
+For an evdev device that needs third-button emulation, create an X11
+configuration file and add the following section to it.
 
 ```
 Section "InputClass"
