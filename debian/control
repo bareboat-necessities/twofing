@@ -1,15 +1,17 @@
 Source: twofing
 Maintainer: Joe Gunn <gunnjo@curlycloud.com>
-Section: misc
+Section: utils
 Priority: optional
-Standards-Version: 3.9.1
-Build-Depends: debhelper (>= 8), libx11-dev, libxtst-dev,
- libxi-dev, x11proto-randr-dev, libxrandr-dev
+Build-Depends: debhelper-compat (= 13), libx11-dev, libxi-dev,
+ libxrandr-dev, libxtst-dev
+Standards-Version: 4.6.2
+Rules-Requires-Root: no
+Homepage: https://github.com/bareboat-necessities/twofing
 
 Package: twofing
 Architecture: any
 Depends: ${shlibs:Depends}, ${misc:Depends}, xserver-xorg-input-evdev
-Description: Process mouse events into gestures.
- twofing is a daemon that is intended to generate gestures from mouse events
- It has been tested with eGalax touch controllers.
+Description: Recognize two-finger touchscreen gestures on X11
+ twofing is a daemon that translates two-finger touchscreen gestures
+ into mouse and keyboard events understood by X11 applications.
 

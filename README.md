@@ -1,27 +1,30 @@
-# twogfing
+# twofing
 
 twofing is a daemon which runs in the background and recognizes two-finger gestures performed on a touchscreen and converts them into mouse and keyboard events. This way, such gestures can be used in almost all existing applications (even ones where you wouldn’t expect it, like Wine applications) without having to modify them.
 
 # Installation
 
-## Install from GitHub APT repository (Debian Trixie)
+## Install a Debian release package
 
-For tagged releases (`v*`), CI publishes:
+Current releases provide Debian packages for Bookworm and Trixie on `amd64`,
+`arm64`, and `armhf`. Run `dpkg --print-architecture` to check your target and
+use `debian-packages.json` to select the asset for your suite and architecture.
+The release includes `SHA256SUMS` to verify downloads. [GitHub Releases](https://github.com/bareboat-necessities/twofing/releases)
 
-- architecture-specific `.deb` packages
-- a flat APT repository (`Packages`, `Packages.gz`, `Release`)
+Download the selected `twofing_*.deb` into an empty directory, then install it
+with the official Debian sources enabled for dependencies.
 
-You can consume the stable flat repository from the `apt` release tag:
-
-```bash
-echo "deb [trusted=yes] https://github.com/bareboat-necessities/twofing/releases/download/v0.7.3/ ./" | \
-  sudo tee /etc/apt/sources.list.d/twofing-github.list
-
-sudo apt-get update
-sudo apt-get install twofing
+```sh
+sudo apt install ./twofing_*.deb
 ```
 
-> Note: the published repository is currently unsigned, so `trusted=yes` is required.
+The optional `twofing-src` package installs the Debian source description and
+archive under `/usr/src/twofing/`. Extract the `.dsc` from a writable directory
+with `dpkg-source -x`, available in Debian's `dpkg-dev` package. The same source
+files are available directly in the release.
+
+The previous Trixie packages and flat APT indexes are available in the
+[historical v0.7.3 release](https://github.com/bareboat-necessities/twofing/releases/tag/v0.7.3).
 
 ## Build from source
 
@@ -39,7 +42,7 @@ make
 sudo make install
 ```
 
-Create a x11 conf file and att the following section to it
+Create an X11 configuration file and add the following section to it.
 
 ```
 Section "InputClass"

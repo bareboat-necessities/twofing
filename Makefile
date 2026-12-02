@@ -1,15 +1,14 @@
-CC = gcc
 OBJECTS = twofingemu.o gestures.o easing.o
-LIBS = -lm -lpthread -lXtst -lXrandr -lX11 -lXi
-CFLAGS = -Wall -O2
+LDLIBS += -lm -lpthread -lXtst -lXrandr -lX11 -lXi
+CFLAGS ?= -Wall -O2
 BINDIR = $(DESTDIR)/usr/bin
 NAME = twofing
 
 twofing: $(OBJECTS)
-	$(CC) -o $(NAME) $(OBJECTS) $(LIBS)
+	$(CC) $(LDFLAGS) -o $(NAME) $(OBJECTS) $(LDLIBS)
 
 %.o: %.c
-	$(CC) -c $(CFLAGS) $<
+	$(CC) $(CPPFLAGS) $(CFLAGS) -c $<
 
 install:
 	mkdir -p $(BINDIR)

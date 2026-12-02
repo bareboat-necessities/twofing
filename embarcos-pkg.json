@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "url": "https://github.com/bareboat-necessities/twofing",
+  "release_tag": "v0.7.4",
+  "name": "twofing",
+  "description": "An X11 daemon that converts two-finger touchscreen gestures into mouse and keyboard events."
+}

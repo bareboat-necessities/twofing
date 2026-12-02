@@ -1,6 +1,5 @@
 #!/bin/sh
 
-TWOFING_PID=$( /bin/pidof twofing )
-if [ -n "${TWOFING_PID}" ]; then
-    /bin/kill $( TWOFING_PID )
+if TWOFING_PIDS=$(pidof twofing); then
+    kill $TWOFING_PIDS 2>/dev/null || true
 fi
