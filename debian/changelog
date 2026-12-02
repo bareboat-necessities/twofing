@@ -1,3 +1,9 @@
+twofing (0.7.4) UNRELEASED; urgency=medium
+
+  * Build tested binary and source packages for Debian Bookworm and Trixie.
+
+ -- Joe Gunn <gunnjo@curlycloud.com>  Wed, 02 Dec 2026 00:00:00 +0000
+
 twofing (0.7.1) UNRELEASED; urgency=low
 
   * Add Raspberry Pi 7" Touchscreen UDEV rules
